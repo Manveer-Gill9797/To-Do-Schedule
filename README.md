@@ -13,5 +13,5 @@ A command-line to-do app written in Python.
 3. Run this in its folder:
 
 ```
-python todoschedule.py
+python To Do Schedule.py
 ```
