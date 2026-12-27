@@ -6,6 +6,7 @@ A command-line to-do app written in Python.
 - Add, show and delete tasks
 - Tasks are saved between runs
 - Handles invalid task numbers
+- Mark tasks as done
 
 ## How to run
 1. Install Python 3.
