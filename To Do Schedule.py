@@ -4,8 +4,24 @@ tasks=[]
     
 def add_task():
     task=input("Enter a Task: ")
-    tasks.append(task)
-    save_tasks()
+    if task.strip()=="":
+        print("Task cannot be Empty")
+    else:
+        tasks.append({"name":task,"done":False})
+        save_tasks()
+
+def mark_as_true():
+    try:
+        ask_task=input("Which Task should be changed as true?")
+        change_task=int(ask_task)
+        if change_task>=1 and change_task<=len(tasks):
+            actual_number=change_task-1
+            tasks[actual_number]["done"]=True
+            save_tasks()
+        else:
+            print("No task with that specific number")
+    except ValueError:
+        print("Please type a number")
 
 def save_tasks():
     with open("tasks.json","w")as file:
@@ -19,10 +35,17 @@ def load_tasks():
         pass
 
 def show_tasks():
-    number=1
-    for task in tasks:
-        print(number,task)
-        number=number+1
+    if len(tasks)>=1:
+        number=1
+        for task in tasks:
+            if task["done"]:
+                mark="✓"
+            else:
+                mark=" "
+            print(number, f"[{mark}]", task["name"])
+            number=number+1
+    else:
+        print("No Tasks Added Yet!")
 
 def delete_task():
     try:
@@ -40,7 +63,7 @@ def delete_task():
 load_tasks()
 
 while True:
-    choice=input("1. Add, 2. Show, 3. Delete, 4. Quit")
+    choice=input("1. Add, 2. Show, 3. Delete, 4. Mark a Task as True, 5. Quit")
     if choice=="1":
          add_task()
     elif choice=="2":
@@ -48,5 +71,7 @@ while True:
     elif choice=="3":
         delete_task()
     elif choice=="4":
+        mark_as_true()
+    elif choice=="5":
         break
             
