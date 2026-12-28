@@ -10,6 +10,23 @@ def add_task():
         tasks.append({"name":task,"done":False})
         save_tasks()
 
+def edit_a_task():
+    try:
+        edit=input("Select a task!")
+        change_edit=int(edit)
+        if change_edit>=1 and change_edit<=len(tasks):
+            actual_edit=change_edit-1
+            ask_edit=input("Type the change!")
+            if ask_edit.strip()=="":
+                print("Task cannot be Empty")
+            else:
+                tasks[actual_edit]["name"]=ask_edit
+                save_tasks()
+        else:
+            print("No task with that specific number")
+    except ValueError:
+        print("Please type a number")
+
 def mark_as_true():
     try:
         ask_task=input("Which Task should be changed as true?")
@@ -63,7 +80,7 @@ def delete_task():
 load_tasks()
 
 while True:
-    choice=input("1. Add, 2. Show, 3. Delete, 4. Mark a Task as True, 5. Quit")
+    choice=input("1. Add, 2. Show, 3. Delete, 4. Mark a Task as True, 5. Edit a Task, 6.Quit")
     if choice=="1":
          add_task()
     elif choice=="2":
@@ -73,5 +90,7 @@ while True:
     elif choice=="4":
         mark_as_true()
     elif choice=="5":
+        edit_a_task()
+    elif choice=="6":
         break
             
